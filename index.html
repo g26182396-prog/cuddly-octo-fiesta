@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Zara! 🎂✨🧸</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --rose-gold: #f8a5c2;
+            --rose-deep: #e77f67;
+            --gold: #ffd166;
+            --gold-glow: rgba(255, 209, 102, 0.45);
+            --cyan: #00cec9;
+            --violet: #a29bfe;
+            --bg-night: #06070e;
+            --card-glass: rgba(16, 18, 35, 0.8);
+            --border-glass: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-night);
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(248, 165, 194, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(255, 209, 102, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, #0e1124 0%, #05060b 100%);
+            min-height: 100vh;
+        }
+
+        /* ---------------- ADVANCED CANVAS FIREWORKS & SKY ---------------- */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* ---------------- INTRO PORTAL ---------------- */
+        #introPortal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #05060b;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portal-orbit {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            border: 2px dashed var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            animation: spinOrbit 14s linear infinite;
+            box-shadow: 0 0 35px var(--gold-glow);
+        }
+
+        @keyframes spinOrbit {
+            100% { transform: rotate(360deg); }
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, var(--rose-deep), var(--gold));
+            border: none;
+            color: #0c0d18;
+            padding: 16px 42px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 30px rgba(248, 165, 194, 0.4);
+            margin-top: 25px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .portal-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 209, 102, 0.5);
+        }
+
+        /* ---------------- MAIN CONTAINER ---------------- */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            margin: auto;
+            padding: 40px 18px 100px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .interactive-zone {
+            pointer-events: auto;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            padding: 7px 24px;
+            border-radius: 50px;
+            color: var(--rose-gold);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 7vw, 4.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 25%, var(--gold) 65%, var(--rose-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.18;
+        }
+
+        .hero-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.9rem, 5.5vw, 2.7rem);
+            color: var(--rose-gold);
+            margin: 6px 0 24px;
+        }
+
+        .heart-bond-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px 26px;
+            margin: 20px auto 35px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #f1f2f6;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .stage-box {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            padding: 35px 22px;
+            margin: 35px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .stage-badge {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .stage-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .stage-desc {
+            font-size: 0.92rem;
+            color: #a4b0be;
+            margin-bottom: 22px;
+        }
+
+        /* ---------------- REALISTIC CAKE CUTTING ANIMATION STUDIO ---------------- */
+        .cake-arena {
+            position: relative;
+            width: 320px;
+            height: 250px;
+            margin: 10px auto 25px;
+            touch-action: none;
+        }
+
+        .cake-plate {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 290px;
+            height: 22px;
+            background: linear-gradient(180deg, #dcdde1, #718093);
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        .cake-wrapper {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cake-split-half {
+            width: 120px;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .cake-split-half.left-half {
+            border-radius: 20px 0 0 10px;
+            background: linear-gradient(135deg, #e056fd, #686de0);
+            border-right: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .cake-split-half.right-half {
+            border-radius: 0 20px 10px 0;
+            background: linear-gradient(225deg, #e056fd, #686de0);
+            border-left: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .cake-frosting-top {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 38px;
+            background: linear-gradient(to bottom, #ffffff, #ffeaa7);
+            border-radius: 18px 18px 0 0;
+            box-shadow: inset 0 -4px 6px rgba(0,0,0,0.08);
+        }
+
+        .cake-cream-core {
+            position: absolute;
+            top: 70px;
+            width: 100%;
+            height: 14px;
+            background: #ffffff;
+            opacity: 0.95;
+            box-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+
+        /* Candle */
+        .interactive-candle {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 48px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--rose-gold) 5px, var(--rose-gold) 10px);
+            border-radius: 4px;
+            z-index: 10;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .candle-flame-glow {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 24px;
+            background: linear-gradient(to top, #ff7675, var(--gold), #ffffff);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px #ff7675, 0 0 35px var(--gold);
+            animation: flickerCandle 0.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes flickerCandle {
+            0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            100% { transform: translateX(-50%) scale(1.15) rotate(3deg); }
+        }
+
+        /* Split state */
+        .cake-wrapper.cut-active .cake-split-half.left-half {
+            transform: translateX(-35px) rotate(-4deg);
+        }
+        .cake-wrapper.cut-active .cake-split-half.right-half {
+            transform: translateX(35px) rotate(4deg);
+        }
+
+        /* Realistic Knife Tool */
+        #interactiveKnife {
+            position: absolute;
+            width: 48px;
+            height: 85px;
+            pointer-events: none;
+            z-index: 50;
+            display: none;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+        }
+
+        .slice-progress-laser {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 0%;
+            background: #ffffff;
+            box-shadow: 0 0 15px #fff, 0 0 25px var(--gold);
+            z-index: 20;
+            pointer-events: none;
+            transition: height 0.05s linear;
+        }
+
+        .cake-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .cake-control-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 12px 26px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cake-control-btn:hover:not(:disabled) {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .cake-control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ---------------- SECTION 2: THE LUCKY BIRTHDAY SPIN WHEEL ---------------- */
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 15px auto 25px;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 28px solid var(--gold);
+            z-index: 20;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+        }
+
+        #wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 30px var(--gold-glow);
+            transition: transform 4s cubic-bezier(0.15, 0.95, 0.35, 1);
+        }
+
+        .wheel-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: #0d0f22;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 15;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        .wheel-spin-btn {
+            background: linear-gradient(135deg, var(--gold), #e67e22);
+            border: none;
+            color: #0c0d18;
+            padding: 15px 36px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px var(--gold-glow);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wheel-spin-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        .wheel-spin-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wheel-result-box {
+            margin-top: 18px;
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            line-height: 1.6;
+        }
+
+        /* ---------------- SECTION 3: CHOSEN SISTER VIP VAULT PASS ---------------- */
+        .vault-card {
+            background: linear-gradient(135deg, #181b36, #0e1022);
+            border: 2px solid rgba(255, 209, 102, 0.4);
+            border-radius: 24px;
+            padding: 28px 22px;
+            max-width: 480px;
+            margin: 20px auto;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .vault-card::before {
+            content: "ZARA";
+            position: absolute;
+            right: -10px;
+            bottom: -15px;
+            font-size: 6.5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            pointer-events: none;
+        }
+
+        .vault-chip {
+            width: 44px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold), #e67e22);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .vault-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            font-size: 0.94rem;
+            color: #d1d5db;
+        }
+
+        .vault-item i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .vault-scan-btn {
+            background: linear-gradient(135deg, var(--cyan), #0984e3);
+            border: none;
+            color: #fff;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 206, 201, 0.3);
+            margin-top: 20px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vault-scan-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .vault-status-stamp {
+            display: none;
+            position: absolute;
+            top: 25px;
+            right: 20px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transform: rotate(-10deg);
+            background: rgba(255, 209, 102, 0.12);
+            animation: stampPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes stampPop {
+            0% { transform: rotate(-10deg) scale(2); opacity: 0; }
+            100% { transform: rotate(-10deg) scale(1); opacity: 1; }
+        }
+
+        /* ---------------- SECTION 4: CONSTELLATION WISH ORBS ---------------- */
+        .orb-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .wish-orb {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wish-orb:hover {
+            border-color: var(--rose-gold);
+            background: rgba(248, 165, 194, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .wish-orb.illuminated {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.2), rgba(248, 165, 194, 0.15));
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 209, 102, 0.3);
+        }
+
+        .orb-reveal-box {
+            background: rgba(10, 12, 22, 0.9);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 22px 20px;
+            margin-top: 18px;
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #f1f2f6;
+        }
+
+        /* ---------------- SECTION 5: TEDDY'S HEARTFELT LETTER ---------------- */
+        .wax-seal-btn {
+            width: 72px;
+            height: 72px;
+            background: radial-gradient(circle, #e84393, #b81b6c);
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.9rem;
+            color: #fff;
+            cursor: pointer;
+            margin: 15px auto;
+            box-shadow: 0 6px 25px rgba(232, 67, 147, 0.45);
+            transition: 0.3s;
+        }
+
+        .wax-seal-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .letter-scroll-paper {
+            display: none;
+            background: rgba(12, 14, 25, 0.95);
+            border-left: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 28px 24px;
+            margin-top: 22px;
+            text-align: left;
+            line-height: 1.9;
+            color: #e2e8f0;
+            font-size: 1.02rem;
+            animation: fadeInLetter 0.6s ease forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeInLetter {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------------- SECTION 6: SKY FIREWORKS LAUNCHER ---------------- */
+        .rocket-hub {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .rocket-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rocket-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.92rem;
+            color: #8395a7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Advanced Particle Fireworks Sky Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Knife SVG Tool for Interactive Slicing -->
+    <svg id="interactiveKnife" viewBox="0 0 100 200">
+        <path d="M45,180 L55,180 L55,90 L75,90 L60,10 C55,0 45,0 40,10 L25,90 L45,90 Z" fill="url(#knifeBladeGrad)" stroke="#fff" stroke-width="2"/>
+        <rect x="42" y="110" width="16" height="70" rx="4" fill="#2c3e50"/>
+        <defs>
+            <linearGradient id="knifeBladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#bdc3c7"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- INTRO REVEAL PORTAL -->
+    <div id="introPortal">
+        <div class="portal-orbit">
+            👑
+        </div>
+        <h1 style="font-size: clamp(2.2rem, 6.5vw, 3.4rem); font-weight: 800; margin-bottom: 10px;">
+            HAPPY BIRTHDAY ZARA!
+        </h1>
+        <p style="color: #9ca3af; max-width: 460px; font-size: 1.02rem; line-height: 1.7;">
+            A special celebration created with pure love, deep respect, and warmest blessings by your brother Teddy. 🧸✨
+        </p>
+        <button class="portal-btn interactive-zone" onclick="enterCelebration()">
+            <i class="fa-solid fa-sparkles"></i> Open Celebration
+        </button>
+    </div>
+
+    <!-- MAIN CELEBRATION APP CONTAINER -->
+    <div class="main-wrapper">
+
+        <div class="badge-pill interactive-zone">
+            <i class="fa-solid fa-heart" style="color: var(--rose-gold);"></i> Cherished Sister by Heart
+        </div>
+
+        <h1 class="hero-title">Happy Birthday Zara!</h1>
+        <div class="hero-subtitle">Wishing you endless joy, bright horizons & success ✨🧸</div>
+
+        <!-- Heart-to-Heart Brother Quote -->
+        <div class="heart-bond-card interactive-zone">
+            "Family is not defined solely by blood, but by the hearts that genuinely care, support, and stand by you unconditionally. Having you as my sister is one of the greatest blessings in my life, Zara. May this birthday bring you boundless peace, good health, and the fulfillment of every ambition you aspire to achieve."
+        </div>
+
+        <!-- ---------------- STAGE 1: REALISTIC CAKE CUTTING ARENA ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge">Stage 1: Cake Cutting Studio</div>
+            <div class="stage-title">Blow The Candle & Slice The Cake 🎂</div>
+            <div class="stage-desc" id="cakeInstruction">
+                1. Tap the candle flame to blow it out! 🕯️💨
+            </div>
+
+            <div class="cake-arena" id="cakeArena">
+                <div class="slice-progress-laser" id="sliceLaser"></div>
+
+                <!-- Candle -->
+                <div class="interactive-candle" id="candleStick" onclick="blowCandleAction()">
+                    <div class="candle-flame-glow" id="candleFlame"></div>
+                </div>
+
+                <!-- 3D Splitting Cake -->
+                <div class="cake-wrapper" id="cakeWrapper">
+                    <div class="cake-split-half left-half">
+                        <div class="cake-frosting-top"></div>
+                        <div class="cake-cream-core"></div>
+                    </div>
+                    <div class="cake-split-half right-half">
+                        <div class="cake-frosting-top"></div>
+                        <div class="cake-cream-core"></div>
+                    </div>
+                </div>
+
+                <!-- Plate -->
+                <div class="cake-plate"></div>
+            </div>
+
+            <div class="cake-action-row">
+                <button class="cake-control-btn" id="blowBtn" onclick="blowCandleAction()">
+                    <i class="fa-solid fa-wind"></i> 1. Blow Candle
+                </button>
+                <button class="cake-control-btn" id="serveBtn" onclick="serveFirstSlice()" disabled style="border-color: var(--rose-gold); color: var(--rose-gold);">
+                    <i class="fa-solid fa-cake-candles"></i> 2. First Slice For Zara 🍰
+                </button>
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 2: LUCKY BIRTHDAY SPIN WHEEL ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge" style="color: var(--gold);">Stage 2: Lucky Fortune Wheel</div>
+            <div class="stage-title">Zara's Birthday Spin Wheel 🎡</div>
+            <div class="stage-desc">Spin the wheel to unlock your special sisterhood blessings from Teddy!</div>
+
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="300" height="300"></canvas>
+                <div class="wheel-hub">🧸</div>
+            </div>
+
+            <button class="wheel-spin-btn" id="spinBtn" onclick="spinWheelAction()">
+                <i class="fa-solid fa-arrows-rotate"></i> TAP TO SPIN
+            </button>
+
+            <div class="wheel-result-box" id="wheelResult">
+                👉 Tap SPIN to see what special sibling blessing lands for you!
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 3: SIBLING VAULT PASS ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge" style="color: var(--cyan);">Stage 3: Sibling VIP Vault</div>
+            <div class="stage-title">Zara's Lifetime Sisterhood Pass 🛡️</div>
+            <div class="stage-desc">An exclusive honorary VIP sibling pass issued with love by Teddy.</div>
+
+            <div class="vault-card">
+                <div class="vault-status-stamp" id="vaultStamp">VALIDATED ⭐</div>
+                
+                <div class="vault-chip"></div>
+                <div style="font-size: 1.18rem; font-weight: 800; color: var(--gold); margin-bottom: 12px;">
+                    SISTERHOOD HONOR PASS
+                </div>
+
+                <div class="vault-item">
+                    <i class="fa-solid fa-user-heart"></i>
+                    <span>Cardholder: <strong>Zara (Sister by Heart ✨)</strong></span>
+                </div>
+                <div class="vault-item">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>Guaranteed By: <strong>Teddy 🧸</strong></span>
+                </div>
+                <div class="vault-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Brother Support: <strong>Unconditional 24/7 Solid Backup</strong></span>
+                </div>
+                <div class="vault-item">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Life Cheerleader: <strong>100% Encouragement in All Dreams</strong></span>
+                </div>
+            </div>
+
+            <button class="vault-scan-btn" id="scanPassBtn" onclick="activateVaultPass()">
+                <i class="fa-solid fa-fingerprint"></i> Tap To Authorize & Activate Pass
+            </button>
+        </div>
+
+        <!-- ---------------- STAGE 4: CONSTELLATION WISH ORBS ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge" style="color: var(--rose-gold);">Stage 4: Starlight Wishes</div>
+            <div class="stage-title">Illuminate Zara's Wish Constellations 🌟</div>
+            <div class="stage-desc">Tap each glowing starlight orb to unlock a sincere brotherly affirmation.</div>
+
+            <div class="orb-grid">
+                <div class="wish-orb" onclick="illuminateOrb(this, 0)">
+                    <span>🌟</span> 1. Joy & Happiness
+                </div>
+                <div class="wish-orb" onclick="illuminateOrb(this, 1)">
+                    <span>🚀</span> 2. Ambitions & Success
+                </div>
+                <div class="wish-orb" onclick="illuminateOrb(this, 2)">
+                    <span>🕊️</span> 3. Health & Serenity
+                </div>
+                <div class="wish-orb" onclick="illuminateOrb(this, 3)">
+                    <span>🤝</span> 4. Lifelong Support
+                </div>
+            </div>
+
+            <div class="orb-reveal-box" id="orbMsg">
+                ✨ Tap any starlight orb above to reveal a heartfelt wish!
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 5: TEDDY'S HEARTFELT LETTER ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge">Stage 5: From The Heart</div>
+            <div class="stage-title">A Special Letter From Teddy ✉️</div>
+            <div class="stage-desc">Tap the golden wax seal below to open and read.</div>
+
+            <div class="wax-seal-btn" id="waxSeal" onclick="breakWaxSeal()">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+
+            <div class="letter-scroll-paper" id="letterPaper">
+                <p style="font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">
+                    Dear Zara,
+                </p>
+                <p>
+                    Happy Birthday to my wonderful sister! Having you in my life is a true blessing. True family isn't just about blood relations; it is built on mutual respect, understanding, and the people who genuinely wish the best for you from the bottom of their heart.
+                </p>
+                <br>
+                <p>
+                    Your positivity, wisdom, and kind nature bring so much light to everyone around you. As you step into this new year of your journey, I wish you grand success in your career, great health, and the complete fulfillment of all the goals you are working towards.
+                </p>
+                <br>
+                <p>
+                    No matter where life takes us or what challenges come along, remember that your brother Teddy will always stand firmly in your corner, cheering for your victories and offering solid support whenever you need it.
+                </p>
+                <br>
+                <p style="font-weight: 700; color: var(--gold);">
+                    — With lots of respect, care & warmest wishes,<br>
+                    Your brother Teddy 🧸❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- ---------------- STAGE 6: SKY FIREWORKS LAUNCHER ---------------- -->
+        <div class="stage-box interactive-zone">
+            <div class="stage-badge" style="color: var(--cyan);">Stage 6: Grand Finale</div>
+            <div class="stage-title">Launch Fireworks For Zara 🎆</div>
+            <div class="stage-desc">Tap any rocket to light up the night sky with grand celebratory fireworks!</div>
+
+            <div class="rocket-hub">
+                <button class="rocket-btn" onclick="triggerGrandFirework('gold')">
+                    🌟 Golden Willows
+                </button>
+                <button class="rocket-btn" onclick="triggerGrandFirework('rose')">
+                    💖 Rose Gold Blossoms
+                </button>
+                <button class="rocket-btn" onclick="triggerGrandFirework('rainbow')">
+                    🌈 Rainbow Celestial
+                </button>
+            </div>
+        </div>
+
+        <footer class="interactive-zone">
+            Crafted with warmth & highest respect by Teddy for Zara • Happy Birthday! 🎂✨🧸
+        </footer>
+
+    </div>
+
+    <!-- ---------------- ADVANCED JAVASCRIPT ENGINE ---------------- -->
+    <script>
+        // --- Web Audio Synthesizer Engine ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSynthTone(freq, type = 'sine', duration = 0.25, delay = 0, gainLevel = 0.12) {
+            setTimeout(() => {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainLevel, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }, delay * 1000);
+        }
+
+        function playFanfareSound() {
+            [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => {
+                playSynthTone(f, 'triangle', 0.4, i * 0.08, 0.15);
+            });
+        }
+
+        function playSliceSound() {
+            playSynthTone(850, 'sawtooth', 0.12, 0, 0.08);
+            playSynthTone(400, 'sine', 0.2, 0.05, 0.1);
+        }
+
+        // --- Portal Enter ---
+        function enterCelebration() {
+            playFanfareSound();
+            const portal = document.getElementById('introPortal');
+            portal.style.opacity = '0';
+            setTimeout(() => portal.style.display = 'none', 800);
+            
+            confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+            launchRocket(window.innerWidth / 2, window.innerHeight * 0.4, '#ffd166');
+        }
+
+        // ---------------- STAGE 1: REALISTIC CAKE CUTTING ----------------
+        let isCandleBlown = false;
+        let isCakeCut = false;
+        let isDraggingKnife = false;
+        let startTouchY = 0;
+
+        const cakeArena = document.getElementById('cakeArena');
+        const knifeTool = document.getElementById('interactiveKnife');
+        const sliceLaser = document.getElementById('sliceLaser');
+
+        function blowCandleAction() {
+            if (isCandleBlown) return;
+            playSynthTone(220, 'sine', 0.3, 0, 0.2);
+            document.getElementById('candleFlame').style.display = 'none';
+            isCandleBlown = true;
+            document.getElementById('blowBtn').disabled = true;
+            document.getElementById('cakeInstruction').innerHTML = "2. Drag your finger down through the cake to slice it! 🔪";
+            confetti({ particleCount: 40, spread: 50, origin: { y: 0.5 } });
+        }
+
+        function handleSliceStart(e) {
+            if (!isCandleBlown || isCakeCut) return;
+            isDraggingKnife = true;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            startTouchY = clientY;
+            knifeTool.style.display = 'block';
+            updateKnifePosition(e);
+        }
+
+        function handleSliceMove(e) {
+            if (!isDraggingKnife || isCakeCut) return;
+            updateKnifePosition(e);
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const deltaY = clientY - startTouchY;
+            
+            if (deltaY > 0) {
+                const progress = Math.min(100, (deltaY / 110) * 100);
+                sliceLaser.style.height = progress + '%';
+                
+                if (progress >= 85) {
+                    finalizeCakeSplit();
+                }
+            }
+        }
+
+        function handleSliceEnd() {
+            if (isDraggingKnife && !isCakeCut) {
+                sliceLaser.style.height = '0%';
+                knifeTool.style.display = 'none';
+            }
+            isDraggingKnife = false;
+        }
+
+        function updateKnifePosition(e) {
+            const x = e.touches ? e.touches[0].clientX : e.clientX;
+            const y = e.touches ? e.touches[0].clientY : e.clientY;
+            knifeTool.style.left = x + 'px';
+            knifeTool.style.top = y + 'px';
+        }
+
+        function finalizeCakeSplit() {
+            isCakeCut = true;
+            isDraggingKnife = false;
+            knifeTool.style.display = 'none';
+            playSliceSound();
+            playFanfareSound();
+
+            document.getElementById('cakeWrapper').classList.add('cut-active');
+            document.getElementById('cakeInstruction').innerHTML = "Cake sliced perfectly! Tap the button below 🍰";
+            document.getElementById('serveBtn').disabled = false;
+
+            confetti({ particleCount: 100, spread: 85, origin: { y: 0.6 } });
+        }
+
+        cakeArena.addEventListener('mousedown', handleSliceStart);
+        window.addEventListener('mousemove', handleSliceMove);
+        window.addEventListener('mouseup', handleSliceEnd);
+
+        cakeArena.addEventListener('touchstart', handleSliceStart, { passive: true });
+        window.addEventListener('touchmove', handleSliceMove, { passive: true });
+        window.addEventListener('touchend', handleSliceEnd);
+
+        function serveFirstSlice() {
+            playFanfareSound();
+            const btn = document.getElementById('serveBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> First Slice Presented to Zara! 🍰';
+            btn.disabled = true;
+            confetti({ particleCount: 120, spread: 90, origin: { y: 0.55 } });
+        }
+
+        // ---------------- STAGE 2: SPIN WHEEL ENGINE ----------------
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        const wheelSlices = [
+            { text: "🌟 Sister by Heart", color: "#ff5e7e" },
+            { text: "👑 Queen Day", color: "#845ec2" },
+            { text: "🍕 Dinner Treat", color: "#06d6a0" },
+            { text: "🛡️ Guardian Backup", color: "#ff9671" },
+            { text: "🎁 Mystery Blessing", color: "#ffd166" },
+            { text: "🚀 Ambition Cheer", color: "#00c9a7" }
+        ];
+
+        const wheelBlessings = [
+            "🌟 Sister by Heart Award! An unbreakable bond of mutual respect, care, and love!",
+            "👑 Queen for the Day! Zara receives supreme honor and best wishes today!",
+            "🍕 Dinner Feast! Teddy sponsors an unconditional celebratory dinner feast for Zara!",
+            "🛡️ Guardian Backup active! 24/7 brotherly advice and solid unconditional support!",
+            "🎁 Mystery Blessing unlocked! Wishing you immense happiness and peaceful horizons!",
+            "🚀 Ambition Cheerleader! Teddy will always celebrate and support every milestone you reach!"
+        ];
+
+        function renderFortuneWheel() {
+            const count = wheelSlices.length;
+            const sliceAngle = (2 * Math.PI) / count;
+            const radius = wheelCanvas.width / 2;
+
+            wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+            wheelSlices.forEach((slice, i) => {
+                const angle = i * sliceAngle;
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(radius, radius);
+                wheelCtx.arc(radius, radius, radius, angle, angle + sliceAngle);
+                wheelCtx.fillStyle = slice.color;
+                wheelCtx.fill();
+                wheelCtx.stroke();
+
+                // Text
+                wheelCtx.save();
+                wheelCtx.translate(radius, radius);
+                wheelCtx.rotate(angle + sliceAngle / 2);
+                wheelCtx.textAlign = "right";
+                wheelCtx.fillStyle = "#ffffff";
+                wheelCtx.font = "bold 13px Plus Jakarta Sans";
+                wheelCtx.fillText(slice.text, radius - 20, 5);
+                wheelCtx.restore();
+            });
+        }
+        renderFortuneWheel();
+
+        let wheelRotation = 0;
+        let isSpinningWheel = false;
+
+        function spinWheelAction() {
+            if (isSpinningWheel) return;
+            isSpinningWheel = true;
+
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.disabled = true;
+            document.getElementById('wheelResult').innerText = "🌀 Spinning Zara's Sisterhood Wheel...";
+
+            const selectedIndex = Math.floor(Math.random() * wheelSlices.length);
+            const sliceDeg = 360 / wheelSlices.length;
+            
+            // Land selected index at the top pointer (270 deg)
+            const targetOffset = 270 - (selectedIndex * sliceDeg + sliceDeg / 2);
+            const totalSpins = 5 * 360;
+            wheelRotation += totalSpins + (targetOffset - (wheelRotation % 360)) + 360;
+
+            wheelCanvas.style.transform = `rotate(${wheelRotation}deg)`;
+
+            let ticks = 0;
+            const tickInterval = setInterval(() => {
+                playSynthTone(550 + (ticks % 5) * 35, 'triangle', 0.05, 0, 0.05);
+                ticks++;
+                if (ticks > 24) clearInterval(tickInterval);
+            }, 140);
+
+            setTimeout(() => {
+                playFanfareSound();
+                document.getElementById('wheelResult').innerHTML = `✨ <strong>Result:</strong> ${wheelBlessings[selectedIndex]}`;
+                confetti({ particleCount: 75, spread: 70, origin: { y: 0.65 } });
+                spinBtn.disabled = false;
+                isSpinningWheel = false;
+            }, 4100);
+        }
+
+        // ---------------- STAGE 3: VAULT PASS ----------------
+        let isVaultAuthorized = false;
+        function activateVaultPass() {
+            if (isVaultAuthorized) return;
+            isVaultAuthorized = true;
+            playFanfareSound();
+
+            document.getElementById('vaultStamp').style.display = 'block';
+            const btn = document.getElementById('scanPassBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> VIP Pass Validated for Zara';
+            btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+            btn.disabled = true;
+
+            confetti({ particleCount: 110, spread: 85, origin: { y: 0.6 } });
+        }
+
+        // ---------------- STAGE 4: CONSTELLATION ORBS ----------------
+        const orbMessages = [
+            "<strong>1. Joy & Happiness 🌟:</strong><br>'Zara, may your journey always be filled with heartfelt smiles, inner peace, and genuine happiness.'",
+            "<strong>2. Ambitions & Success 🚀:</strong><br>'Never stop believing in your strength and intellect. You have all the brilliance to achieve whatever you set your mind to!'",
+            "<strong>3. Health & Serenity 🕊️:</strong><br>'Wishing you vibrant health, absolute peace of mind, and wonderful memories in this upcoming year of your life.'",
+            "<strong>4. Lifelong Support 🤝:</strong><br>'Through every chapter of life, remember that your brother Teddy will always stand firmly by your side with solid support and respect.'"
+        ];
+
+        function illuminateOrb(element, index) {
+            playSynthTone(650, 'sine', 0.2, 0, 0.12);
+            document.querySelectorAll('.wish-orb').forEach(b => b.classList.remove('illuminated'));
+            element.classList.add('illuminated');
+            document.getElementById('orbMsg').innerHTML = orbMessages[index];
+            confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+        }
+
+        // ---------------- STAGE 5: WAX SEAL LETTER ----------------
+        let isLetterOpen = false;
+        function breakWaxSeal() {
+            if (isLetterOpen) return;
+            isLetterOpen = true;
+            playFanfareSound();
+
+            document.getElementById('waxSeal').style.opacity = '0.4';
+            document.getElementById('waxSeal').style.pointerEvents = 'none';
+            document.getElementById('letterPaper').style.display = 'block';
+
+            confetti({ particleCount: 120, spread: 85, origin: { y: 0.65 } });
+        }
+
+        // ---------------- STAGE 6: ADVANCED PARTICLES & FIREWORKS ENGINE ----------------
+        const skyCanvas = document.getElementById('fireworksCanvas');
+        const skyCtx = skyCanvas.getContext('2d');
+        let rockets = [];
+        let particles = [];
+
+        function resizeSkyCanvas() {
+            skyCanvas.width = window.innerWidth;
+            skyCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSkyCanvas);
+        resizeSkyCanvas();
+
+        function launchRocket(targetX, targetY, color) {
+            playSynthTone(280, 'sine', 0.2, 0, 0.08);
+            rockets.push({
+                x: targetX,
+                y: window.innerHeight,
+                targetY: targetY,
+                speed: Math.random() * 4 + 10,
+                color: color || '#ffd166'
+            });
+        }
+
+        function explodeRocket(x, y, color) {
+            playSynthTone(180, 'sine', 0.3, 0, 0.12);
+            const particleCount = 55;
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 / particleCount) * i;
+                const speed = Math.random() * 5 + 2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012,
+                    color: color,
+                    size: Math.random() * 2.8 + 1.2
+                });
+            }
+        }
+
+        function triggerGrandFirework(type) {
+            playFanfareSound();
+            const colors = type === 'gold' ? ['#ffd166', '#f39c12', '#ffffff']
+                         : type === 'rose' ? ['#f8a5c2', '#e84393', '#ffffff']
+                         : ['#f8a5c2', '#ffd166', '#00cec9', '#a29bfe', '#ffffff'];
+
+            confetti({
+                particleCount: 140,
+                spread: 95,
+                startVelocity: 45,
+                origin: { y: 0.7 },
+                colors: colors
+            });
+
+            // Launch 3 canvas rockets
+            launchRocket(window.innerWidth * 0.3, window.innerHeight * 0.35, colors[0]);
+            setTimeout(() => launchRocket(window.innerWidth * 0.7, window.innerHeight * 0.35, colors[1]), 200);
+            setTimeout(() => launchRocket(window.innerWidth * 0.5, window.innerHeight * 0.25, colors[2] || colors[0]), 400);
+        }
+
+        function updateSkyScene() {
+            skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+            // Update Rockets
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.y -= r.speed;
+
+                // Spark trail
+                skyCtx.fillStyle = r.color;
+                skyCtx.beginPath();
+                skyCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+                skyCtx.fill();
+
+                if (r.y <= r.targetY) {
+                    explodeRocket(r.x, r.y, r.color);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // Update Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04; // Gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                skyCtx.save();
+                skyCtx.globalAlpha = p.alpha;
+                skyCtx.fillStyle = p.color;
+                skyCtx.beginPath();
+                skyCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                skyCtx.fill();
+                skyCtx.restore();
+            }
+
+            requestAnimationFrame(updateSkyScene);
+        }
+        updateSkyScene();
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.clientY < window.innerHeight * 0.85) {
+                const colors = ['#f8a5c2', '#ffd166', '#00cec9', '#a29bfe', '#ffffff'];
+                const pickedColor = colors[Math.floor(Math.random() * colors.length)];
+                launchRocket(e.clientX, e.clientY, pickedColor);
+            }
+        });
+    </script>
+</body>
+</html>
